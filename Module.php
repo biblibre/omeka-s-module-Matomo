@@ -57,6 +57,16 @@ class Module extends AbstractModule
     public function attachListeners(SharedEventManagerInterface $sharedEventManager)
     {
         $sharedEventManager->attach('*', 'view.layout', [$this, 'onViewLayout']);
+        $sharedEventManager->attach(
+            'Omeka\Form\SiteSettingsForm',
+            'form.add_elements',
+            [$this, 'onSiteSettingsFormAddElements'],
+        );
+        $sharedEventManager->attach(
+            'Omeka\Form\SiteSettingsForm',
+            'form.add_input_filters',
+            [$this, 'onSiteSettingsFormAddInputFilters'],
+        );
     }
 
     public function onViewLayout(Event $event)
@@ -75,7 +85,17 @@ class Module extends AbstractModule
             }
         }
 
-        $js_tracking_code = trim($settings->get('matomo_js_tracking_code', ''));
+        $isSite = $view->params()->fromRoute('__SITE__', false);
+        if ($isSite) {
+            $siteSettings = $serviceLocator->get('Omeka\Settings\Site');
+            $js_tracking_code = trim($siteSettings->get('matomo_js_tracking_code', ''));
+            if (!$js_tracking_code) {
+                $js_tracking_code = trim($settings->get('matomo_js_tracking_code', ''));
+            }
+        } else {
+            $js_tracking_code = trim($settings->get('matomo_js_tracking_code', ''));
+        }
+
         if (!$js_tracking_code) {
             $js_tracking_code = trim($view->partial('matomo/js-tracking-code'));
         }
@@ -88,6 +108,72 @@ class Module extends AbstractModule
         $js_tracking_code = strip_tags($js_tracking_code);
 
         $view->headScript()->appendScript($js_tracking_code);
+    }
+
+    public function onSiteSettingsFormAddElements(Event $event)
+    {
+        $form = $event->getTarget();
+        $settings = $form->getSiteSettings();
+
+        $elementGroups = $form->getOption('element_groups');
+        $elementGroups['matomo'] = 'Matomo';
+        $form->setOption('element_groups', $elementGroups);
+
+        $form->add([
+            'name' => 'matomo_url',
+            'type' => 'Laminas\Form\Element\Text',
+            'options' => [
+                'element_group' => 'matomo',
+                'label' => 'Matomo URL', // @translate
+                'info' => 'Overrides global parameter', // @translate
+            ],
+            'attributes' => [
+                'placeholder' => 'https://matomo.example.com/',
+                'value' => $settings->get('matomo_url'),
+            ],
+        ]);
+
+        $form->add([
+            'name' => 'matomo_site_id',
+            'type' => 'Laminas\Form\Element\Text',
+            'options' => [
+                'element_group' => 'matomo',
+                'label' => 'Matomo Site ID', // @translate
+                'info' => 'Overrides global parameter', // @translate
+            ],
+            'attributes' => [
+                'value' => $settings->get('matomo_site_id'),
+            ],
+        ]);
+
+        $form->add([
+            'name' => 'matomo_js_tracking_code',
+            'type' => 'Laminas\Form\Element\Textarea',
+            'options' => [
+                'element_group' => 'matomo',
+                'label' => 'Javascript tracking code', // @translate
+                'info' => 'Copy here the Javascript code given by Matomo. HTML tags will be automatically stripped. If set, parameters "Matomo URL" and "Matomo Site ID" are ignored. Overrides global parameter',  // @translate
+            ],
+            'attributes' => [
+                'rows' => 10,
+                'value' => $settings->get('matomo_js_tracking_code'),
+            ],
+        ]);
+    }
+
+    public function onSiteSettingsFormAddInputFilters(Event $event)
+    {
+        $inputFilter = $event->getParam('inputFilter');
+
+        $inputFilter->add([
+            'name' => 'matomo_js_tracking_code',
+            'allow_empty' => true,
+            'filters' => [
+                ['name' => 'Laminas\Filter\StripTags'],
+            ],
+        ]);
+
+        $event->setParam('inputFilter', $inputFilter);
     }
 
     public function getConfig()
