@@ -1,22 +1,97 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 16:42+0100\n"
 "PO-Revision-Date: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Julian Maurice <julian.maurice@biblibre.com>\n"
 "Language-Team: none\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.6\n"
 
-#: src/Form/SettingsForm.php:17
+#: view/matomo/config-form.phtml:2
+msgid ""
+"You can configure the Matomo module in two different ways. You can pick only "
+"one of these:"
+msgstr ""
+"Vous pouvez configurer le module Matomo de deux manières différentes. Vous "
+"pouvez choisir l'une des options suivantes:"
+
+#: view/matomo/config-form.phtml:4
+msgid "Option 1: URL and Site ID (recommended)"
+msgstr "Option 1: URL et ID de site (recommandé)"
+
+#: view/matomo/config-form.phtml:5
+msgid ""
+"With this option you only need to set Matomo's URL and site ID. The "
+"javascript tracking code will be automatically generated."
+msgstr ""
+"Avec cette option vous avez seulement besoin de renseigner l\"URL de Matomo "
+"et l'ID de site. Le code de suivi javascript sera automatiquement généré."
+
+#: view/matomo/config-form.phtml:6
+msgid ""
+"Other Omeka modules can modify this code and themes can override a template "
+"to customize it."
+msgstr ""
+"D'autres modules Omeka peuvent modifier ce code et les thèmes peuvent "
+"surcharger un modèle pour le personnaliser."
+
+#: view/matomo/config-form.phtml:8
+msgid "Option 2: Javascript tracking code"
+msgstr "Option 2: code de suivi javascript"
+
+#: view/matomo/config-form.phtml:9
+msgid ""
+"With this option you need to copy and paste Matomo's javascript tracking "
+"code."
+msgstr ""
+"Avec cette option vous devez copier et coller le code de suivi javascript de "
+"Matomo."
+
+#: view/matomo/config-form.phtml:10
+msgid ""
+"You can then customize it to your needs but Omeka modules and themes won't "
+"have the ability to modify it."
+msgstr ""
+"Vous pouvez alors le personnaliser selon vos besoin mais les modules Omeka "
+"et les thèmes n'auront pas la possibilité de le modifier."
+
+#: Module.php:127 src/Form/SettingsForm.php:43
+msgid "Matomo URL"
+msgstr "URL de Matomo"
+
+#: Module.php:128 Module.php:142
+msgid "Overrides global parameter"
+msgstr "Surcharge le paramètre global"
+
+#: Module.php:141 src/Form/SettingsForm.php:55
+msgid "Matomo Site ID"
+msgstr "ID de site Matomo"
+
+#: Module.php:154 src/Form/SettingsForm.php:30
 msgid "Javascript tracking code"
 msgstr "Code de suivi Javascript"
 
-#: src/Form/SettingsForm.php:18
+#: Module.php:155
+msgid ""
+"Copy here the Javascript code given by Matomo. HTML tags will be "
+"automatically stripped. If set, parameters \"Matomo URL\" and \"Matomo Site "
+"ID\" are ignored. Overrides global parameter"
+msgstr ""
+"Copier ici le code Javascript donné par Matomo. Les balises HTML seront "
+"automatiquement retirées. Si renseigné, les paramètres \"Matomo URL\" et "
+"\"Matomo Site ID\" sont ignorés. Surcharge le paramètre global"
+
+#: src/Form/SettingsForm.php:22
+msgid "General settings"
+msgstr "Paramètres généraux"
+
+#: src/Form/SettingsForm.php:31
 msgid ""
 "Copy here the Javascript code given by Matomo. HTML tags will be "
 "automatically stripped."
@@ -24,11 +99,11 @@ msgstr ""
 "Copier ici le code Javascript donné par Matomo. Les balises HTML seront "
 "automatiquement retirées."
 
-#: src/Form/SettingsForm.php:29
+#: src/Form/SettingsForm.php:64
 msgid "Track admin pages visits"
 msgstr "Suivre les visites des pages d'administration"
 
-#: src/Form/SettingsForm.php:30
+#: src/Form/SettingsForm.php:65
 msgid ""
 "By default, the javascript tracking code is not included on admin pages. If "
 "this option is enabled, admin pages are tracked as well"
